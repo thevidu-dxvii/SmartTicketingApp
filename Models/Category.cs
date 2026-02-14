@@ -10,6 +10,6 @@ namespace SmartTicketingApp.Models
         [Required]
         public string CategoryName { get; set; } = string.Empty;
 
-        public ICollection<Event> Events { get; set; }
+        public ICollection<Event> Events { get; set; } = new List<Event>();
     }
 }

@@ -13,9 +13,9 @@ namespace SmartTicketingApp.Models
         public int SeatCount { get; set; }
 
         public int UserID { get; set; }
-        public AppUser User { get; set; }
+        public AppUser? User { get; set; } 
 
         public int EventID { get; set; }
-        public Event Event { get; set; }
+        public Event? Event { get; set; }
     }
 }

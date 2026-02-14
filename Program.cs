@@ -1,7 +1,15 @@
 using Microsoft.EntityFrameworkCore;
 using SmartTicketingApp.Data;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+.AddCookie(options =>
+{
+    options.LoginPath = "?Account/Login";
+    options.ExpireTimeSpan = TimeSpan.FromMinutes(20);
+});
 
 builder.Services.AddControllersWithViews();
 
@@ -24,6 +32,7 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();

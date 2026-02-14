@@ -13,9 +13,9 @@ namespace SmartTicketingApp.Models
         public string Comments { get; set; } = string.Empty;
 
         public int UserID { get; set; }
-        public AppUser User { get; set; }
+        public AppUser? User { get; set; }
 
         public int EventID { get; set; }
-        public Event Event { get; set; }
+        public Event? Event { get; set; }
     }
 }

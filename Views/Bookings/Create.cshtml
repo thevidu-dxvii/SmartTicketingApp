@@ -1,0 +1,39 @@
+@model SmartTicketingApp.Models.Booking
+
+@{ ViewData["Title"] = "Confirm Booking"; }
+
+<h2>Confirm Booking</h2>
+<hr />
+
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        Proceeding to checkout:
+    </div>
+    <div class="card-body">
+        <h3 class="card-title">@Model.Event?.Title</h3>
+        <p class="card-text">
+            <strong>Date:</strong> @Model.Event?.EventDate<br />
+            <strong>Venue:</strong> @Model.Event?.Venue<br />
+            <strong>Price:</strong> @Model.Event?.Price.ToString("C")
+        </p>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <input type="hidden" asp-for="EventID" />
+            
+            <div class="form-group mb-3">
+                <label asp-for="SeatCount" class="control-label">Number of Seats</label>
+                <input asp-for="SeatCount" class="form-control" min="1" max="10" value="1" />
+                <span asp-validation-for="SeatCount" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Confirm & Pay" class="btn btn-success btn-lg" />
+                <a asp-controller="Events" asp-action="Index" class="btn btn-secondary btn-lg">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

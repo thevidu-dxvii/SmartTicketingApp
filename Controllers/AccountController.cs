@@ -38,25 +38,33 @@ namespace SmartTicketingApp.Controllers
             {
                 _context.Add(user);
                 await _context.SaveChangesAsync();
+                await SignInUser(user);
                 return RedirectToAction("Index", "Home");
             }
             return View(user);
         }
 
-        public IActionResult Login()
+        public IActionResult Login(string? returnUrl = null)
         {
+            ViewData["ReturnUrl"] = returnUrl;
             return View();
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Login(string email, string password)
+        public async Task<IActionResult> Login(string email, string password, string? returnUrl = null)
         {
             var user = await _context.AppUsers.FirstOrDefaultAsync(u => u.Email == email && u.Password == password);
             
             if (user != null)
             {
                 await SignInUser(user);
+
+                if (string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+                {
+                    return Redirect(returnUrl);
+                }
+
                 return RedirectToAction("Index", "Home");
             }
 
@@ -85,6 +93,11 @@ namespace SmartTicketingApp.Controllers
 
             await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,
                 new ClaimsPrincipal(claimsIdentity), authProperties);
+        }
+
+        public IActionResult AccessDenied()
+        {
+            return View();
         }
     }
 }

@@ -1,0 +1,13 @@
+@{ ViewData["Title"] = "Access Denied"; }
+
+<div class="container text-center mt-5">
+    <h1 class="text-danger display-1">403</h1>
+    <h2 class="text-danger">Access Denied</h2>
+    <p class="lead">Sorry, you do not have permission to access view this page.</p>
+    <p>This area is RESTRICTED to Administrators only.</p>
+
+    <div class="mt-4">
+        <a asp-action="Logout" class="btn btn-outline-danger">Logout & Switch Account</a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Return to Home</a>
+    </div>
+</div>

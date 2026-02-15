@@ -6,7 +6,7 @@
     <div class="col-md-4">
         <h2 class="text-center">Welcome Back</h2>
         <hr />
-        <form asp-action="Login">
+        <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]">
             <div class="form-group mb-3">
                 <label class="control-label">Email</label>
                 <input name="email" type="email" class="form-control" required />

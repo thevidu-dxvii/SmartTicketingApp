@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using SmartTicketingApp.Data;
 using SmartTicketingApp.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace SmartTicketingApp.Controllers
 {
@@ -20,6 +21,7 @@ namespace SmartTicketingApp.Controllers
             return View(await events.ToListAsync());
         }
 
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             ViewData["CategoryID"] = new SelectList(_context.Categories, "CategoryID", "CategoryName");
@@ -28,6 +30,7 @@ namespace SmartTicketingApp.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create([Bind("EventID,Title,Description,EventData,Venue,Price,TotalCapacity,CategoryID")] Event @event)
         {
             if (ModelState.IsValid)
@@ -37,6 +40,83 @@ namespace SmartTicketingApp.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
+            ViewData["CategoryID"] = new SelectList(_context.Categories, "CategoryID", "CategoryName", @event.CategoryID);
+            return View(@event);
+        }
+
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Delete(int? id)
+        {
+            if (id == null) return NotFound();
+
+            var @event = await _context.Events
+                .Include(e => e.Category)
+                .FirstOrDefaultAsync(m => m.EventID == id);
+
+            if (@event == null) return NotFound();
+
+            return View(@event);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var @event = await _context.Events.FindAsync(id);
+            if (@event != null)
+            {
+                _context.Events.Remove(@event);
+                await _context.SaveChangesAsync();
+            }
+            return RedirectToAction(nameof(Index));
+        }
+
+        public async Task<IActionResult> Details(int? id)
+        {
+            if (id == null) return NotFound();
+
+            var @event = await _context.Events
+                .Include(e => e.Category)
+                .FirstOrDefaultAsync(m => m.EventID == id);
+            
+            if (@event == null) return NotFound();
+            return View(@event);
+        }
+
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Edit(int? id)
+        {
+            if (id == null) return NotFound();
+
+            var @event = await _context.Events.FindAsync(id);
+            if (@event == null) return NotFound();
+
+            ViewData["CategoryID"] = new SelectList(_context.Categories, "CategoryID", "CategoryName", @event.CategoryID);
+            return View(@event);  
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Edit(int id, [Bind("EventID,Title,Description,EventDate,Venue,Price,TotalCapacity,CategoryID")] Event @event)
+        {
+            if (id != @event.EventID) return NotFound();
+
+            if(ModelState.IsValid)
+            {
+                try
+                {
+                    _context.Update(@event);
+                    await _context.SaveChangesAsync();
+                }
+                catch (DbUpdateConcurrencyException)
+                {
+                    if (!_context.Events.Any(e => e.EventID == id)) return NotFound();
+                    else throw;
+                }
+                return RedirectToAction(nameof(Index));
+            }
             ViewData["CategoryID"] = new SelectList(_context.Categories, "CategoryID", "CategoryName", @event.CategoryID);
             return View(@event);
         }

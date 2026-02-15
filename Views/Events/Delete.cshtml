@@ -1,0 +1,22 @@
+@model SmartTicketingApp.Models.Event
+
+@{ ViewData["Title"] = "Delete Event"; }
+
+<h1>Delete Event</h1>
+<h3>Are you sure you want to delete this event?</h3>
+<div class="card border-danger mb-3" style="max-width: 40rem;"><
+    <div class="card-header">Warning: This action cannot be undone!</div>
+    <div class="card-body text-danger">
+        <h5 class="card-title">@Model.Title</h5>
+        <p class="card-text">
+            <strong>Date:</strong> @Model.EventDate</br>
+            <strong>Venue:</strong> @Model.Venue</strong>
+        </p>
+    </div>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="EventID" />
+    <input type="submit" value="Delete" class="btn btn-danger" /> |
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</form>

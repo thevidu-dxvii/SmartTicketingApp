@@ -19,6 +19,11 @@ namespace SmartTicketingApp.Controllers
 
         public IActionResult Register()
         {
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                return RedirectToAction("Index", "Home");
+            }
+
             return View();
         }
 
@@ -46,6 +51,11 @@ namespace SmartTicketingApp.Controllers
 
         public IActionResult Login(string? returnUrl = null)
         {
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                return RedirectToAction("Index", "Home");
+            }
+
             ViewData["ReturnUrl"] = returnUrl;
             return View();
         }
@@ -54,13 +64,14 @@ namespace SmartTicketingApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(string email, string password, string? returnUrl = null)
         {
-            var user = await _context.AppUsers.FirstOrDefaultAsync(u => u.Email == email && u.Password == password);
+            var user = await _context.AppUsers
+                .FirstOrDefaultAsync(u => u.Email == email && u.Password == password);
             
             if (user != null)
             {
                 await SignInUser(user);
 
-                if (string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+                if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                 {
                     return Redirect(returnUrl);
                 }

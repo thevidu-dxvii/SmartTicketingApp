@@ -18,7 +18,17 @@ html {
 }
 
 body {
-  margin-bottom: 60px;
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('/images/DwdBackground.png') no-repeat center center fixed; background-size: cover; color: white;
+}
+
+.glass-card {
+  background: transparent; backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); padding: 2rem; color: white;
+}
+.glass-card .form.form-control:focus {
+  background: rgba(255, 255, 255, 0.2); box-shadow: none; border-color: white;
+}
+.glass-card label, .glass-card h1, .glass-card h2, .glass-card h3, .glass-card p {
+  color: white !important;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {

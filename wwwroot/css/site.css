@@ -28,7 +28,7 @@ body {
   background: rgba(255, 255, 255, 0.2); box-shadow: none; border-color: white;
 }
 .glass-card label, .glass-card h1, .glass-card h2, .glass-card h3, .glass-card p {
-  color: white !important;
+  color: white;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {

@@ -1,3 +1,4 @@
+@using System.Security.Claims
 @model IEnumerable<SmartTicketingApp.Models.Event>
 
 @{
@@ -6,63 +7,83 @@
     bool isMember = User.Identity?.IsAuthenticated == true;
 }
 
-<h1>Upcoming Events</h1>
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <h1 class="display-4 fw-bold ls-2" style="margin-top: 20px;">Upcoming Events</h1>
 
-@if (isAdmin)
-{
-    <p>
-    <a asp-action="Create" class="btn btn-success">Create New Event</a>
-    </p>
-}
-<table class="table table-striped table-hover">
-    <thead>
-        <tr>
-            <th>Title</th>
-            <th>Date</th>
-            <th>Venue</th>
-            <th>Category</th>
-            <th>Price</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>@Html.DisplayFor(modelItem => item.Title)</td>
-            <td>@item.EventDate.ToString("MMM dd, yyyy")</td> 
-            <td>@Html.DisplayFor(modelItem => item.Venue)</td>           
-            <td>@item.Category?.CategoryName</td>
-            <td>@item.Price.ToString("C")</td>
+        @if (isAdmin)
+        {   
+            <a asp-action="Create" class="btn btn-success fw-bold shadow-lg px-4 rounded-pill">
+                <i class="bi bi-plus-lg me-2"></i>Publish Event
+            </a>
+        }
+    </div>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var item in Model) {
+            <div class="col">
+                <div class="glass-card h-100 d-flex flex-column hover-lift p-0 overflow-hidden position-relative rounded-5">
+                    <div class="bg-gradient-primary w-100" style="height:5px; background: transparent;"></div>
 
-            <td>    
-                @if (isMember)
-                {
-                    <span class="badge bg-info text-dark">@item.TotalCapacity Seats Left</span>
-                    <a asp-controller="Bookings" asp-action="Create" asp-route-eventId="@item.EventID" class="btn btn-primary btn-sm mx-1">Book Now</a>
-                }
-                else
-                {
-                    @if (item.TotalCapacity > 0)
-                    {
-                        <span class="text-success fw-bold">Available</span>
-                        <div style="font-size: 0.8em; color: gray;">(Login to view seats)</div>
-                    }
-                    else
-                    {
-                        <span class="text-danger fw-bold">Sold Out</span>
-                    }
-                }
+                    <div class="card-body p-4 text-center">
+                        <div class="mb-3">
+                            <span class="display-4 fw-bold text-white">@item.EventDate.ToString("dd")</span>
+                            <span class="d-block text-uppercase small ls-1 text-white-50">@item.EventDate.ToString("MMM")</span>
+                        </div>
 
-                @if (isAdmin)
-                {
-                    <div class="mt-2">
-                        <a asp-action="Delete" asp-route-id="@item.EventID" class="btn btn-outline-danger btn-sm">Delete</a>
+                        <h4 class="card-title fw-bold text-white mb-3">@item.Title</h4>
+                        <div class="text-white-50 mb-3 small">
+                            <i class="bi bi-geo-alt me-1"></i> @item.Venue <br/>
+                            <i class="bi bi-tag me-1"></i> @item.Category?.CategoryName
+                        </div>
+
+                        <h3 class="text-warning mb-4">@item.Price.ToString("C")</h3>
+
+                        <div class="ms-auto">
+                            @if (isAdmin)
+                            {
+                                <div class="d-grid gap-2">
+                                    <a asp-action="Edit" asp-route-id="@item.EventID" class="btn btn-outline-light rounded-pill btn-sm">Edit</a>
+                                    <a asp-action="Delete" asp-route-id="@item.EventID" class="btn btn-outline-danger rounded-pill btn-sm">Delete</a>
+                                    <a asp-action="Details" asp-route-id="@item.EventID" class="btn btn-outline-secondary rounded-pill btn-sm">Details</a>
+                                </div>
+                            }
+                            else if (isMember){
+                                <div class="d-grid gap-2">
+                                    <a asp-controller="Bookings" asp-action="Create" asp-route-eventId="@item.EventID" class="btn btn-light fw-bold rounded-pill text-dark">
+                                        Book Now</a>
+                                    <a asp-action="Details" asp-route-id="@item.EventID" class="btn btn-oultine-light rounded-pill btn-sm text-light">View Details</a>
+                                    @if (item.TotalCapacity > 0)
+                                    {
+                                        <small class="text-success fw-bold mt-2">Tickets Available @item.TotalCapacity Left</small>
+                                    }
+                                    else
+                                    {
+                                        <small class="text-danger fw-bold mt-2">Sold Out</small>
+                                    }
+                                </div>
+                            }
+                            else{
+                                <div class="d-grid gap-2">
+                                    <a asp-action="Details" asp-route-id="@item.EventID" class="btn btn-oultine-light rounded-pill text-light">View Details</a>
+                                    @if (item.TotalCapacity > 0)
+                                    {
+                                        <small class="text-success fw-bold mt-2">Tickets Available</small>
+                                    }
+                                    else
+                                    {
+                                        <small class="text-danger fw-bold mt-2">Sold Out</small>
+                                    }
+                                </div>
+                            }
+                        </div>
                     </div>
-                }
+                </div>
+            </div>
+        }
+    </div>
+</div>
 
-                <a asp-action="Details" asp-route-id="@item.EventID" class="btn btn-outline-secondary btn-sm">Details</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+<style>
+    .hover-lift {transition: transform 0.3s ease, bow-shadown 0.3s ease;}
+    .hover-lift:hover {transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.2);}
+</style>

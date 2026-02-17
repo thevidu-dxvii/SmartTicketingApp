@@ -1,31 +1,35 @@
 @model IEnumerable<SmartTicketingApp.Models.Category>
 
-@{
-    ViewData["Title"] = "Categories";
-}
+@{ ViewData["Title"] = "Categories"; }
 
-<h1>Categories</h1>
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <h1 class="display-4 fw-bold ls-2" style="margin-top: 20px;">Categories</h1>
+        <a asp-action="Create" class="btn btn-success fw-bold shadow-lg px-4 rounded-pill border-dark" style="margin-top: 20px;"> <i class="bi bi-plus-lg me-2"></i>New Category</a>
+    </div>
 
-<p>
-    <a asp-action="Create" class="btn btn-primary">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>@Html.DisplayNameFor(model => model.CategoryName)</th>
-        </tr>
-    </thead>
-    <tbody>
+    <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
         @foreach (var item in Model) {
-            <tr>
-                <td>
-                    @Html.DisplayFor(modelItem => item.CategoryName)
-                </td>
-                <td>
-                    <a asp-action="Edit" asp-route-id="@item.CategoryID" class="btn btn-warning btn-sm">Edit</a> |
-                    <a asp-action="Delete" asp-route-id="@item.CategoryID" class="btn btn-danger btn-sm">Delete</a>
-                </td>
-            </tr>
+            <div class="col">
+                <div class="glass-card h-80 text-center p-4 hover-lift position-relative rounded-5">
+                    
+                    <div class="mb-3">
+                        <i class="bi bi-tag-fill text-white-50 fs-1"></i>
+                    </div>
+
+                    <h3 class="fw-bold text-white mb-4">@item.CategoryName</h3>
+
+                    <div class="d-grid gap-2">
+                        <a asp-action="Edit" asp-route-id="@item.CategoryID" class="btn btn-outline-light btn-sm rounded-pill">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.CategoryID" class="btn btn-outline-danger btn-sm rounded-pill">Delete</a>
+                    </div>
+                </div>
+            </div>
         }
-    </tbody>
-</table>
+    </div>
+</div>
+
+<style>
+    .hover-lift { transition: transform 0.3s ease; }
+    .hover-lift:hover { transform: translateY(-5px); }
+</style>

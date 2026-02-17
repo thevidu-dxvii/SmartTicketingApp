@@ -1,0 +1,27 @@
+@model IEnumerable<SmartTicketingApp.Models.Booking>
+@{ ViewData["Title"] = "My Bookings"; }
+
+<div class="container py-5">
+    <h2 class="ls-2 mb-4 fw-bold" style="margin-top: 20px;">My Tickets</h2>
+    
+    <div class="row g-4">
+        @foreach (var item in Model) {
+            <div class="col-md-6 col-lg-4">
+                <div class="glass-card p-4 h-100 hover-lift rounded-5">
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="badge bg-warning text-dark">#@item.BookingID</span>
+                        <span class="text-white-50 small">@item.BookingDate.ToString("MMM dd")</span>
+                    </div>
+                    
+                    <h4 class="fw-bold text-white mb-2">@item.Event?.Title</h4>
+                    <p class="text-white-50 mb-3"><i class="bi bi-geo-alt me-2"></i>@item.Event?.Venue</p>
+                    
+                    <div class="d-flex justify-content-between align-items-end">
+                        <div class="fs-5 fw-bold text-warning">@item.SeatCount Seats</div>
+                        <a asp-action="Details" asp-route-id="@item.BookingID" class="btn btn-outline-light btn-sm rounded-pill">View Ticket</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

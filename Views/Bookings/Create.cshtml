@@ -4,7 +4,7 @@
 
 <div class="row justify-content-center align-items-center" style="min-height: 80vh;">
     <div class="col-md-6">
-        <div class="glass-card text-center">
+        <div class="glass-card text-center rounded-5">
             <h2 class="text-uppercase ls-2 mb-4">Confirm Your Spot</h2>
             <div class="mb-4">
                 <h1 class="display-4 fw-bold text-warning">@Model.Event?.Title</Title></h1>
@@ -22,13 +22,13 @@
             
                 <div class="form-group mb-4">
                     <label asp-for="SeatCount" class="control-label mb-2 text-uppercase small ls-1">Pick you desired number of seats</label>
-                    <input asp-for="SeatCount" class="form-control form-control-lg text-center fw-bold" min="1" max="10" value="1" style="font-size: 1.5rem;" />
+                    <input asp-for="SeatCount" class="form-control form-control-lg text-center fw-bold rounded-pill" min="1" max="10" value="1" style="font-size: 1.5rem;" />
                     <span asp-validation-for="SeatCount" class="text-danger"></span>
                 </div>
 
                 <div class="d-grid gap-2">
-                    <input type="submit" value="Confirm & Pay" class="btn btn-success btn-lg fw-bold text-dark" />
-                    <a asp-controller="Events" asp-action="Index" class="btn btn-outline-light">Cancel</a>
+                    <input type="submit" value="Confirm & Pay" class="btn btn-success btn-lg fw-bold text-dark rounded-pill" />
+                    <a asp-controller="Events" asp-action="Index" class="btn btn-outline-light rounded-pill">Cancel</a>
                 </div>
             </form>
         </div>

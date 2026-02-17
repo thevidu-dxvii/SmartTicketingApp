@@ -107,5 +107,20 @@ namespace SmartTicketingApp.Controllers
 
                 return View(booking);
         }
+
+        public async Task<IActionResult> Index()
+        {
+            var userIdString = User.FindFirstValue("UserID");
+            if (string.IsNullOrEmpty(userIdString)) return RedirectToAction("Login", "Account");
+            int userId = int.Parse(userIdString);
+
+            var myBookings = await _context.Bookings
+                .Include(b => b.Event)
+                .Where(b => b.UserID == userId)
+                .OrderByDescending(b => b.BookingDate)
+                .ToListAsync();
+
+            return View(myBookings);
+        }
     }
 }

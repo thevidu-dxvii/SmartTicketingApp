@@ -4,38 +4,54 @@
     ViewData["Title"] = "Register";
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-4">
-        <h2 class="text-center">Browse and join Events today :)</h2>
-        <hr/>
-        <form asp-action="Register">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
-            <div class="form-group mb-3">
-                <label asp-for="FullName" class="control-label">Full Name</label>
-                <input asp-for="FullName" class="form-control" placeholder="Your Full Name"/>
-                <span asp-validation-for="FullName" class="text-danger"></span>
-            </div>"
-
-            <div class="form-group mb-3">
-                <label asp-for="Email" class="control-label">Email</label>
-                <input asp-for="Email" class="form-control" placeholder="youremail@example.com"/>
-                <span asp-validation-for="Email" class="text-danger"></span>
+<div class="row justify-content-center align-items-center" style="min-height: 80vh; margin-top: 20px">
+    <div class="col-md-5 col-lg-4">
+        
+        <div class="glass-card p-5 shadow-lg rounded-5">
+            
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">Join the Club</h2>
+                <p class="text-white-50">All your favourite events in one place</p>
             </div>
 
-            <div class="form-group mb-3">
-                <label asp-for="Password" class="control-label">Password</label>
-                <input asp-for="Password" type="password" class="form-control" placeholder="Enter Password"/>
-                <span asp-validation-for="Password" class="text-danger"></span>
-            </div>
+            <form asp-action="Register">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3 text-center small"></div>
 
-            <div class="d-grid gap-2">
-                    <input type="submit" value="Register" class="btn btn-primary btn-lg"/>
+                <div class="form-group mb-3">
+                    <label asp-for="FullName" class="control-label small ls-1 text-white">Full Name</label>
+                    <div class="input-group">
+                        <input asp-for="FullName" class="form-control bg-white bg-opacity-25 border-dark text-light rounded-4" placeholder="Your full name..." />
+                    </div>
+                    <span asp-validation-for="FullName" class="text-danger small"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Email" class="control-label small ls-1 text-white">Email Address</label>
+                    <div class="input-group">
+                        <input asp-for="Email" class="form-control bg-white bg-opacity-25 border-dark text-light rounded-4" placeholder="name@example.com" />
+                    </div>
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label asp-for="Password" class="control-label small ls-1 text-white">Password</label>
+                    <div class="input-group">
+                        <input asp-for="Password" type="password" class="form-control bg-white bg-opacity-25 border-dark text-light rounded-4" placeholder="••••••••" />
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg fw-bold text-dark shadow rounded-pill">Create Account</button>
+                </div>
+            </form>
+
+            <div class="mt-4 text-center">
+                <p class="small text-white-50">Already a member?</p>
+                <a asp-action="Login" class="text-light fw-bold text-decoration-none hover-underline">Login here</a>
             </div>
-        </form>
-        <div class="mt-3 text-center">
-            <p>Already a Member? <a asp-action="Login">Login</a></p>
         </div>
+
     </div>
 </div>
 

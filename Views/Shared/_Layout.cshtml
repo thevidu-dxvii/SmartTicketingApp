@@ -11,32 +11,55 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark fixed-top box-shadow mb-3 rounded-pill" style="bg-transparent;">
-            <div class="container">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Metropolitan Council</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark fixed-top box-shadow mb-3 rounded-pill" 
+            style="background: rgba(0,0,0,0.2); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255,255,255,0.1);">
+            
+            <div class="container-fluid px-4">
+                
+                <a class="navbar-brand fw-bold ls-1" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-ticket-perforated-fill me-2 text-warning"></i>Metropolitan Council
+                </a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
                     <span class="navbar-toggler-icon"></span>
                 </button>
+                
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-
-                    @using System.Security.Claims
-
+                    
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-light fw-bold" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link text-white" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" asp-controller="Events" asp-action="Index">Events</a>
+                        </li>
+                        
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-warning fw-bold" asp-controller="Category" asp-action="Index">Categories</a>
+                            </li>
+                        }
+
+                        @if (User.IsInRole("Member"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-warning fw-bold" asp-controller="Bookings" asp-action="Index">My Bookings</a>
+                            </li>
+                        }
                     </ul>
+
                     <ul class="navbar-nav ms-auto">
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item dropdown">
-                                    <a class="nav-link dropdown-toggle text-dark" href= "#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Hello, @User.FindFirst("FullName")?.Value</a>
-                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
-                                    <li><a class="dropdown-item" asp-controller="Bookings" asp-action="Index">My Bookings</a></li> <li><hr class="dropdown-divider" ></li>
+                                <a class="nav-link dropdown-toggle text-white fw-bold" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Hello, @User.FindFirst("FullName")?.Value
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end rounded-pill glass-dropdown" aria-labelledby="userDropdown">
                                     <li>
                                         <form class="form-inline" asp-controller="Account" asp-action="Logout">
-                                            <button type="submit" class="dropdown-item text-danger">Logout</button>
+                                            <button type="submit" class="dropdown-item rounded-pill fw-bold text-center text-danger">Logout</button>
                                         </form>
                                     </li>
                                 </ul>
@@ -44,15 +67,11 @@
                         }
                         else
                         {
-                            <li class="nav-item dropdown">
-                                <a class="btn btn-outline-primary rounded-pill border-1 dropdown-toggle" href="#" id="authDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <i class="bi bi-person-circle"></i> Login/Register
+                            <div class="nav-item">
+                                <a class="btn btn-light px-5 px-3 rounded-pill fw-bold shadow-lg" asp-controller="Account" asp-action="Login">
+                                    Sign In
                                 </a>
-                                <ul class="dropdown-menu dropdown-menu-end rounded-5" aria-labelledby="authDropdown">
-                                    <li><a class="dropdown-item" asp-controller="Account" asp-action="Login">Login</a></li>
-                                    <li><a class="dropdown-item" asp-controller="Account" asp-action="Register">Register</a></li>
-                                </ul>
-                            </li>
+                            </div>
                         }
                     </ul>
                 </div>
@@ -65,9 +84,10 @@
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - Metropolitan Council - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <footer class="footer footer-expand-sm fixed-bottom footer-dark box-shadow mb-3 rounded-pill text-white"
+        style="background: rgba(0,0,0,0.2); backdrop-filter: blur(15px); border-top: 1px solid rgba(255,255,255,0.1); margin-bottom: -80px">
+        <div class="container-fluid px-4 text-white fw-bold">
+            &copy; 2026 - Metropolitan Council - <a asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

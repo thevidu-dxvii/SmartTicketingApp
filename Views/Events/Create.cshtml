@@ -1,52 +1,71 @@
 @model SmartTicketingApp.Models.Event
 
-@{
-    ViewData["Title"] = "Create Event";
-}
+@{ ViewData["Title"] = "Create Event"; }
 
-<h1>Create Event</h1>
-<hr />
-<div class="row">
-    <div class="col-md-6">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="row justify-content-center align-items-center py-5" style="min-height: 80vh; margin-top: 50px">
+    <div class="col-md-8 col-lg-7">
+        <div class="glass-card p-5 shadow-lg rounded-5">
             
-            <div class="form-group mb-3">
-                <label asp-for="Title" class="control-label"></label>
-                <input asp-for="Title" class="form-control" />
-                <span asp-validation-for="Title" class="text-danger"></span>
-            </div>
+            <h2 class="text-uppercase ls-2 mb-4 text-center fw-bold">Publish Event</h2>
+            <hr class="bg-light opacity-25 mb-4" />
 
-            <div class="form-group mb-3">
-                <label asp-for="Description" class="control-label"></label>
-                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
-                <span asp-validation-for="Description" class="text-danger"></span>
-            </div>
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
-            <div class="form-group mb-3">
-                <label asp-for="Venue" class="control-label"></label>
-                <input asp-for="Venue" class="form-control" />
-            </div>
+                <div class="form-group mb-3">
+                    <label asp-for="Title" class="control-label small ls-1 text-white-50"></label>
+                    <input asp-for="Title" class="form-control form-control-lg bg-white bg-opacity-25 border-dark text-light rounded-pill" placeholder="ex: Music Festival" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
 
-            <div class="form-group mb-3">
-                <label asp-for="EventDate" class="control-label"></label>
-                <input asp-for="EventDate" class="form-control" type="datetime-local" />
-            </div>
+                <div class="form-group mb-3">
+                    <label asp-for="Description" class="control-label small ls-1 text-white-50 rounded-pill"></label>
+                    <textarea asp-for="Description" class="form-control bg-white bg-opacity-25 border-dark text-light rounded-3" rows="3" placeholder="Give an event description..."></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
 
-            <div class="form-group mb-3">
-                <label asp-for="Price" class="control-label"></label>
-                <input asp-for="Price" class="form-control" />
-            </div>
+                <div class="row">
+                    <div class="col-md-6 form-group mb-3">
+                        <label asp-for="EventDate" class="control-label small ls-1 text-white-50">Date & Time</label>
+                        <input asp-for="EventDate" class="form-control bg-white bg-opacity-25 border-dark text-light rounded-pill" />
+                        <span asp-validation-for="EventDate" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 form-group mb-3">
+                        <label asp-for="Venue" class="control-label small ls-1 text-white-50"></label>
+                        <input asp-for="Venue" class="form-control bg-white bg-opacity-25 border-dark text-light rounded-pill" placeholder="ex: Main Hall" />
+                        <span asp-validation-for="Venue" class="text-danger"></span>
+                    </div>
+                </div>
 
-            <div class="form-group mb-3">
-                <label asp-for="CategoryID" class="control-label">Category</label>
-                <select asp-for="CategoryID" class ="form-control" asp-items="ViewBag.CategoryID"></select>
-            </div>
+                <div class="row">
+                    <div class="col-md-4 form-group mb-3">
+                        <label asp-for="Price" class="control-label small ls-1 text-white-50"></label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white bg-opacity-25 border-dark text-light rounded-circle">$</span>
+                            <input asp-for="Price" type="number" step="0.01" class="form-control bg-white bg-opacity-25 border-dark text-light rounded-pill" />
+                        </div>
+                        <span asp-validation-for="Price" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 form-group mb-3">
+                        <label asp-for="TotalCapacity" class="control-label small ls-1 text-white-50">Capacity</label>
+                        <input asp-for="TotalCapacity" class="form-control bg-white bg-opacity-25 border-dark text-light rounded-pill" />
+                        <span asp-validation-for="TotalCapacity" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 form-group mb-4">
+                        <label asp-for="CategoryID" class="control-label small ls-1 text-white-50">Category</label>
+                        <select asp-for="CategoryID" class="form-control bg-white bg-opacity-25 border-dark text-light rounded-pill" asp-items="ViewBag.CategoryID"></select>
+                    </div>
+                </div>
 
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-                <a asp-action="Index" class="btn btn-secondary">Back</a>
-            </div>
-        </form>
+                <div class="d-grid gap-3 mt-4">
+                    <input type="submit" value="Publish Event" class="btn btn-success btn-lg fw-bold text-dark rounded-pill" />
+                    <a asp-action="Index" class="btn btn-outline-light rounded-pill">Cancel</a>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

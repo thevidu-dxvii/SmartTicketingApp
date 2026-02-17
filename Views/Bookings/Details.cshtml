@@ -4,30 +4,27 @@
 
 <div class="row justify-content-center align-items-center" style="min-height: 80vh;">
     <div class="col-md-5">
-        <div class="glass-card position-relative overflow-hidden">
+        <div class="glass-card position-relative overflow-hidden rounded-5">
             <div class="text-center mb-4">
-                <div class="bg-success rounded-circle d-inline-flex align-items-center justify-content-center shadow-lg" style="width: 80px; height: 80px">
-                    <i class="bi bi-check-lg text-white fs-1"></i>
-                </div>
-                <h2 class="mt-3">Your seat has been reserved</h2>
+                <h2 class="mt-3 text-success">Your seat has been reserved.</h2>
                 <p class="text-white-50">Booking #@Model.BookingID Confirmed</p>
             </div>
-            <div class="card bg-transaprent border-light border-opacity-25 p-3 rounded-5">
+            <div class="card bg-white bg-opacity-25 border-dark text-light p-3 rounded-5">
                 <div class="row">
                     <div class="col-12 text-center mb-3">
-                        <h3 class="fw-bold mb-0 text-dark">@Model.Event?.Title</h3>
+                        <h3 class="fw-bold text-dark mb-0">@Model.Event?.Title</h3>
                     </div>
                     <div class="col-6 mb-3">
-                        <small class="text-white-50 text-uppercase ls-1">Date</small>
+                        <small class="text-dark-50 ls-1">Date</small>
                         <div class="fs-5">@Model.Event?.EventDate.ToString("MMM dd")</div>
                         <div class="small">@Model.Event?.EventDate.ToString("h:mm tt")</div>
                     </div>
                     <div class="col-6 mb-3 text-end">
-                        <small class="text-white-50 text-uppercase ls-1">Seats</small>
+                        <small class="text-dark-50 ls-1">Seats</small>
                         <div class="fs-5">@Model.SeatCount Tickets</div>
                     </div>
                     <div class="col-12">
-                        <small class="text-white-50 text-uppercase ls-1">Venue</small>
+                        <small class="text-dark-50 ls-1">Venue</small>
                         <div class="fs-5">@Model.Event?.Venue</div>
                     </div>
                 </div>
@@ -35,7 +32,7 @@
             <div class="text-center mt-4">
                 <p class="small text-white-50">Please show this at the entrance. Digital passes & physical passes, both are accepted.</p>
                 There's always another event after this...
-                <a asp-controller="Events" asp-action="Index" class="btn btn-primary w-100">Book Another</a>
+                <a asp-controller="Events" asp-action="Index" class="btn btn-primary w-100 rounded-pill">Book Another</a>
             </div>
         </div>    
     </div>

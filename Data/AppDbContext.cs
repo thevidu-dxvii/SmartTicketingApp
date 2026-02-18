@@ -14,6 +14,7 @@ namespace SmartTicketingApp.Data
         public DbSet<Category> Categories { get; set; }
         public DbSet<Booking> Bookings { get; set; }
         public DbSet<Review> Reviews { get; set; }
+        public DbSet<Inquiry> Inquiries {get; set;}
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

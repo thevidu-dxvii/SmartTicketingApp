@@ -68,6 +68,10 @@ namespace SmartTicketingApp.Migrations
                     b.Property<int>("SeatCount")
                         .HasColumnType("int");
 
+                    b.Property<string>("SeatType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("UserID")
                         .HasColumnType("int");
 
@@ -153,6 +157,36 @@ namespace SmartTicketingApp.Migrations
                     b.ToTable("Events");
                 });
 
+            modelBuilder.Entity("SmartTicketingApp.Models.Inquiry", b =>
+                {
+                    b.Property<int>("InquiryID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("InquiryID"));
+
+                    b.Property<int>("EventID")
+                        .HasColumnType("int");
+
+                    b.Property<string>("GuestEmail")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("InquiryDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("InquiryID");
+
+                    b.HasIndex("EventID");
+
+                    b.ToTable("Inquiries");
+                });
+
             modelBuilder.Entity("SmartTicketingApp.Models.Review", b =>
                 {
                     b.Property<int>("ReviewID")
@@ -163,7 +197,11 @@ namespace SmartTicketingApp.Migrations
 
                     b.Property<string>("Comments")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime>("DatePosted")
+                        .HasColumnType("datetime2");
 
                     b.Property<int>("EventID")
                         .HasColumnType("int");
@@ -211,6 +249,17 @@ namespace SmartTicketingApp.Migrations
                         .IsRequired();
 
                     b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("SmartTicketingApp.Models.Inquiry", b =>
+                {
+                    b.HasOne("SmartTicketingApp.Models.Event", "Event")
+                        .WithMany()
+                        .HasForeignKey("EventID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Event");
                 });
 
             modelBuilder.Entity("SmartTicketingApp.Models.Review", b =>

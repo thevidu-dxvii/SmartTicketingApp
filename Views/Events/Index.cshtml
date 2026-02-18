@@ -5,53 +5,100 @@
     ViewData["Title"] = "Upcoming Events";
     bool isAdmin = User.IsInRole("Admin");
     bool isMember = User.Identity?.IsAuthenticated == true;
+
+    var upcomingEvents = Model.Where(e => e.EventDate >= DateTime.Now).OrderBy(e => e.EventDate);
+    var pastEvents = Model.Where(e => e.EventDate < DateTime.Now).OrderByDescending(e => e.EventDate);
 }
 
 <div class="container py-5">
-    <div class="d-flex justify-content-between align-items-center mb-5">
-        <h1 class="display-4 fw-bold ls-2" style="margin-top: 20px;">Upcoming Events</h1>
 
-        @if (isAdmin)
-        {   
-            <a asp-action="Create" class="btn btn-success fw-bold shadow-lg px-4 rounded-pill">
-                <i class="bi bi-plus-lg me-2"></i>Publish Event
-            </a>
-        }
+    <div class="row align-items-center mb-5">
+        <div class="col-md-6">
+            <h1 class="display-4 fw-bold ls-2" style="margin-top: 20px;">Events</h1>
+        </div>
+        <div class="col-md-6 text-md-end mt-3 mt-md-0">
+             @if (isAdmin)
+            {
+                <a asp-action="Create" class="btn btn-success fw-bold shadow-lg px-4 rounded-pill"> 
+                    <i class="bi bi-plus-lg me-2"></i>Publish Event
+                </a>
+            }
+        </div>
     </div>
-    <div class="row row-cols-1 row-cols-md-3 g-4">
-        @foreach (var item in Model) {
+
+    <div class="glass-card p-4 mb-5 rounded-5 text-light" style="margin-top: 40px;">
+            <form asp-action="Index" method="get">
+                <div class="row g-3">           
+                    <div class="col-md-3">
+                        <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control bg-white bg-opacity-25 border-dark text-light rounded-pill" placeholder="Search..." />
+                    </div>
+                    <div class="col-md-4">
+                        <select name="filterCategory" class="form-select bg-white bg-opacity-25 border-dark text-light rounded-pill">
+                            <option value="">All Categories</option>
+                        @{
+                            var categories = ViewData["Categories"] as List<string> ?? new List<string>();
+                            var currentCat = ViewData["CurrentCategory"] as string;
+                        }
+                        @foreach (var cat in categories)
+                            {
+                                <!option value="@cat" selected="@(cat == currentCat)">@cat</!option>
+                            }
+                        </select>
+                    </div>
+
+                    @if (isMember)
+                        {
+                            <div class="col-md-2">
+                                <select name="filterVenue" class="form-select bg-white bg-opacity-25 border-dark text-light rounded-pill">
+                                    <option value="">All Venues</option>
+                                    @{ var venues = ViewData["Venues"] as List<string> ?? new List<string>();}
+                                    @foreach (var venue in venues) { <option value="@venue">@venue</option> }
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <input type="number" name="maxPrice" class="form-control bg-white bg-opacity-25 border-dark text-light rounded-pill" placeholder="Max Price" />
+                            </div>
+                        }
+
+                        <div class="col-md-2 d-grid">
+                            <button type="submit" class="btn btn-primary rounded-pill fw-bold">Filter</button>
+                        </div>
+                </div>
+            </form>
+    </div>
+
+    <h3 class="text-white border-bottom border-light border-opacity-25 pb-2 mb-4">Upcoming Events</h3>
+    <div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+        @if (!upcomingEvents.Any())
+        {
+            <div class="col-12"><p class="text-white-50">No upcoming events found.</p></div>
+        }
+        @foreach (var item in upcomingEvents) {
             <div class="col">
                 <div class="glass-card h-100 d-flex flex-column hover-lift p-0 overflow-hidden position-relative rounded-5">
                     <div class="bg-gradient-primary w-100" style="height:5px; background: transparent;"></div>
-
                     <div class="card-body p-4 text-center">
                         <div class="mb-3">
                             <span class="display-4 fw-bold text-white">@item.EventDate.ToString("dd")</span>
                             <span class="d-block text-uppercase small ls-1 text-white-50">@item.EventDate.ToString("MMM")</span>
                         </div>
-
-                        <h4 class="card-title fw-bold text-white mb-3">@item.Title</h4>
+                        <h4 class="card-title fw-bold text-white mb-3 text-truncate">@item.Title</h4>
                         <div class="text-white-50 mb-3 small">
                             <i class="bi bi-geo-alt me-1"></i> @item.Venue <br/>
                             <i class="bi bi-tag me-1"></i> @item.Category?.CategoryName
                         </div>
-
                         <h3 class="text-warning mb-4">@item.Price.ToString("C")</h3>
-
-                        <div class="ms-auto">
+                        
+                        <div class="ms-auto d-grid gap-2">
                             @if (isAdmin)
                             {
-                                <div class="d-grid gap-2">
                                     <a asp-action="Edit" asp-route-id="@item.EventID" class="btn btn-outline-light rounded-pill btn-sm">Edit</a>
                                     <a asp-action="Delete" asp-route-id="@item.EventID" class="btn btn-outline-danger rounded-pill btn-sm">Delete</a>
                                     <a asp-action="Details" asp-route-id="@item.EventID" class="btn btn-outline-secondary rounded-pill btn-sm">Details</a>
-                                </div>
                             }
                             else if (isMember){
-                                <div class="d-grid gap-2">
-                                    <a asp-controller="Bookings" asp-action="Create" asp-route-eventId="@item.EventID" class="btn btn-light fw-bold rounded-pill text-dark">
-                                        Book Now</a>
-                                    <a asp-action="Details" asp-route-id="@item.EventID" class="btn btn-oultine-light rounded-pill btn-sm text-light">View Details</a>
+                                    <a asp-controller="Bookings" asp-action="Create" asp-route-eventId="@item.EventID" class="btn btn-light fw-bold rounded-pill text-dark">Book Now</a>
+                                    <a asp-action="Details" asp-route-id="@item.EventID" class="btn btn-oultine-light rounded-pill btn-lg text-light">View Details</a>
                                     @if (item.TotalCapacity > 0)
                                     {
                                         <small class="text-success fw-bold mt-2">Tickets Available @item.TotalCapacity Left</small>
@@ -60,7 +107,6 @@
                                     {
                                         <small class="text-danger fw-bold mt-2">Sold Out</small>
                                     }
-                                </div>
                             }
                             else{
                                 <div class="d-grid gap-2">
@@ -81,9 +127,28 @@
             </div>
         }
     </div>
+
+    @if (pastEvents.Any())
+    {
+        <h3 class="text-white-70 border-bottom border-light border-opacity-25 pb-2 mb-4 mt-5">Past Events</h3>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            @foreach (var item in pastEvents) {
+                <div class="col">
+                    <div class="glass-card h-100 p-3 text-center border-secondary">
+                        <div class="text-white-70 mb-2">@item.EventDate.ToShortDateString()</div>
+                        <h5 class="fw-bold text-white-70">@item.Title</h5>
+                        <div class="mt-3">
+                             <a asp-action="Details" asp-route-id="@item.EventID" class="btn btn-sm btn-outline-secondary rounded-pill text-light">View Reviews</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
 </div>
 
-<style>
-    .hover-lift {transition: transform 0.3s ease, bow-shadown 0.3s ease;}
-    .hover-lift:hover {transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.2);}
-</style>
+        <style>
+            .hover-lift {transition: transform 0.3s ease, bow-shadown 0.3s ease;}
+            .hover-lift:hover {transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.2);}
+            .ls-2 { letter-spacing: 3px; }
+        </style>

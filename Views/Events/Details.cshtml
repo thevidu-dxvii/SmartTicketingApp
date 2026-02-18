@@ -2,71 +2,103 @@
 
 @{ ViewData["Title"] = "Event Details"; }
 
-<div class="row justify-content-center align-items-center" style="min-height: 80vh;">
-    <div class="col-lg-8">
-        
-        <div class="glass-card p-5 rounded-5">
-            
-            <div class="row">
-                <div class="col-md-4 text-center border-end border-light border-opacity-25">
-                    <div class="display-1 fw-bold text-warning">@Model.EventDate.ToString("dd")</div>
-                    <div class="h3 text-uppercase text-white-50 ls-2 mb-4">@Model.EventDate.ToString("MMMM")</div>
-                    
-                    <div class="mb-4">
+<div class="container py-5" style="margin-top: 80px;">
+
+    <div class="row g-4 justify-content-center">
+
+        <div class="@(User?.Identity?.IsAuthenticated == true ? "col-lg-12" : "col-lg-8")">
+            <div class="glass-card p-5 h-100 rounded-5">
+                <div class="row">
+                    <div class="col-md-4 text-center border-end border-light border-opacity-25">
+                        <div class="display-1 fw-bold text-warning">@Model.EventDate.ToString("dd")</div>
+                        <div class="h3 text-uppercase text-white-50 ls-2 mb-4">@Model.EventDate.ToString("MMMM")</div>
                         <span class="badge bg-light text-dark fs-6 px-3 py-2 rounded-pill">@Model.Category?.CategoryName</span>
-                    </div>
-
-                    <div class="text-start ps-4">
-                        <div class="mb-3">
-                            <small class="text-white-50 text-uppercase ls-1">Time</small>
-                            <div class="fs-5">@Model.EventDate.ToString("h:mm tt")</div>
-                        </div>
-                        <div class="mb-3">
-                            <small class="text-white-50 text-uppercase ls-1">Venue</small>
-                            <div class="fs-5">@Model.Venue</div>
-                        </div>
-                        <div>
-                            <small class="text-white-50 text-uppercase ls-1">Price</small>
-                            <div class="fs-4 text-warning fw-bold">@Model.Price.ToString("C")</div>
+                        
+                        <div class="text-start ps-4">
+                            <div class="mb-3"><small class="text-white-50 text-uppercase">Time</small><div class="fs-5">@Model.EventDate.ToString("t")</div></div>
+                            <div class="mb-3"><small class="text-white-50 text-uppercase">Venue</small><div class="fs-5">@Model.Venue</div></div>
+                            <div><small class="text-white-50 text-uppercase">Price</small><div class="fs-4 text-warning fw-bold">@Model.Price.ToString("C")</div></div>
                         </div>
                     </div>
-                </div>
 
-                <div class="col-md-8 ps-md-5 d-flex flex-column justify-content-center">
-                    <h1 class="display-4 fw-bold mb-4">@Model.Title</h1>
-                    
-                    <p class="lead text-white-50 mb-5">
-                        @if(!string.IsNullOrEmpty(Model.Description))
-                        {
-                            @Model.Description
-                        }
-                        else 
-                        {
-                            <em class="text-white-50">No description available for this event.</em>
-                        }
-                    </p>
+                    <div class="col-md-8 ps-md-5 d-flex flex-column justify-content-center">
+                        <h1 class="display-4 fw-bold mb-4">@Model.Title</h1>
+                        <p class="lead text-white-50 mb-5">
+                            @if(!string.IsNullOrEmpty(Model.Description)) { @Model.Description }
+                            else { <em class="text-white-50">No description available for this event.</em> }
+                        </p>
 
-                    <div class="d-flex gap-3 mt-auto">
-                        @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Admin"))
-                        {
-                            <a asp-controller="Bookings" asp-action="Create" asp-route-eventId="@Model.EventID" class="btn btn-warning btn-lg rounded-pill fw-bold text-dark px-5">
-                                Book Ticket
-                            </a>
-                        }
-                        else if (User.IsInRole("Admin"))
-                        {
-                             <a asp-action="Edit" asp-route-id="@Model.EventID" class="btn btn-outline-warning rounded-pill btn-lg px-4">Edit Event</a>
-                        }
-                        else 
-                        {
-                            <a asp-controller="Account" asp-action="Login" class="btn btn-outline-light rounded-pill btn-lg px-4">Login to Book</a>
-                        }
-
-                        <a asp-action="Index" class="btn btn-link rounded-pill text-white-50 text-decoration-none align-self-center">Back to List</a>
+                        <div class="d-flex gap-3 mt-auto">
+                            @if (User?.Identity?.IsAuthenticated == true && User.IsInRole("Admin") == false)
+                            {
+                                <a asp-controller="Bookings" asp-action="Create" asp-route-eventId="@Model.EventID" class="btn btn-warning btn-lg rounded-pill fw-bold text-dark px-5">Book Ticket</a>
+                            }
+                            else if (User?.IsInRole("Admin") == true)
+                            {
+                                <a asp-action="Edit" asp-route-id="@Model.EventID" class="btn btn-outline-warning rounded-pill btn-lg">Edit Event</a>
+                            }
+                            else 
+                            {
+                                <a asp-controller="Account" asp-action="Login" class="btn btn-outline-light rounded-pill btn-lg">Login to Book</a>
+                            }
+                            <a asp-action="Index" class="btn btn-link rounded-pill text-white-50 text-decoration-none align-self-center">Back to List</a>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
+        @if (User?.Identity?.IsAuthenticated != true)
+            {
+                <div class="col-lg-4">
+                    <div class="glass-card p-4 border-primary border-opacity-50 h-100 rounded-5">
+                        <h4 class="mb-3 fw-bold">Questions?</h4>
+        
+                        <form asp-controller="Inquiries" asp-action="Create" method="post">
+                            <input type="hidden" name="EventID" value="@Model.EventID" />
+                            <div class="mb-3">
+                                <label class="small text-white-50">Your Email</label>
+                                <input type="email" name="GuestEmail" class="form-control bg-white bg-opacity-25 border-dark text-light rounded-pill" placeholder="Your Email" required />
+                            </div>
+                            <div class="mb-3">
+                                <textarea name="Message" class="form-control bg-white bg-opacity-25 border-dark text-light rounded-4" rows="3" placeholder="Your Question..." required></textarea>
+                            </div>
+                                <button type="submit" class="btn btn-outline-primary rounded-pill w-100">Send Inquiry</button>
+                        </form>
+                    </div>
+                </div>
+            }
+    </div>
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-lg-10"> <div class="glass-card p-4 bg-dark bg-opacity-25 rounded-5"> <h3 class="text-white mb-4 border-bottom border-light border-opacity-10 pb-2">Reviews</h3>
+                @if (Model.Reviews != null && Model.Reviews.Any())
+                {
+                    <div class="row g-3">
+                        @foreach (var review in Model.Reviews)
+                        {
+                            <div class="col-md-6">
+                                <div class="p-3 rounded-3 border border-light border-opacity-10 rounded-5" style="background: rgba(255,255,255,0.05);">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <strong class="text-warning">@review.User?.FullName</strong>
+                                        <span class="text-white-50 small">@review.DatePosted.ToShortDateString()</span>
+                                    </div>
+                                    <div class="text-warning mb-2 small">
+                                        @for(int i=0; i<review.Rating; i++) { <span>★</span> }
+                                    </div>
+                                        <p class="mb-0 text-white-50 small">@review.Comments</p>
+                                    </div>
+                                </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-4">
+                    <p class="text-white-50">No reviews yet.</p>
+                    </div>
+                }   
+            </div>
+        </div>
     </div>
 </div>

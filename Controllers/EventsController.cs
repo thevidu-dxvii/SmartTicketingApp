@@ -15,10 +15,37 @@ namespace SmartTicketingApp.Controllers
             _context = context;
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? searchString, string? filterCategory, string? filterVenue, decimal? maxPrice)
         {
-            var events = _context.Events.Include(e => e.Category);
-            return View(await events.ToListAsync());
+            var events = from e in _context.Events.Include(c => c.Category) select e;
+
+            if (!string.IsNullOrEmpty(searchString))
+            {
+                events = events.Where(s => s.Title.Contains(searchString));
+            }
+            if (!string.IsNullOrEmpty(filterCategory))
+            {
+                events = events.Where(x => x.Category != null && x.Category.CategoryName == filterCategory);
+            }
+            if (User?.Identity?.IsAuthenticated == true)
+            {
+                if (!string.IsNullOrEmpty(filterVenue))
+                {
+                    events = events.Where(x => x.Venue.Contains(filterVenue));
+                }
+                if (maxPrice.HasValue)
+                {
+                    events = events.Where(x => x.Price <= maxPrice);
+                }
+            }
+
+            ViewData["Categories"] = await _context.Categories.Select(c => c.CategoryName).Distinct().ToListAsync();
+            ViewData["Venues"] = await _context.Events.Select(e => e.Venue).Distinct().ToListAsync();
+
+            ViewData["CurrentFilter"] = searchString;
+            ViewData["CurrentCategory"] = filterCategory;
+
+            return View(await events.OrderBy(e => e.EventDate).ToListAsync());
         }
 
         [Authorize(Roles = "Admin")]
@@ -78,6 +105,7 @@ namespace SmartTicketingApp.Controllers
 
             var @event = await _context.Events
                 .Include(e => e.Category)
+                .Include(e => e.Reviews).ThenInclude(r => r.User)
                 .FirstOrDefaultAsync(m => m.EventID == id);
             
             if (@event == null) return NotFound();

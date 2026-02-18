@@ -1,0 +1,32 @@
+@model SmartTicketingApp.Models.Review
+@{ ViewData["Title"] = "Write a Review"; }
+
+<div class="row justify-content-center pt-5" style="margin-top: 100px;">
+    <div class="col-md-6">
+        <div class="glass-card p-5 rounded-5">
+            <h2 class="text-center mb-4">How was the event?</h2>
+            <form asp-action="Create">
+                <input type="hidden" asp-for="EventID" />
+
+                <div class="form-group mb-3">
+                    <label class="text-white-50">Rating (1-5)</label>
+                    <select asp-for="Rating" class="form-control bg-white bg-opacity-25 border-dark text-light rounded-pill">
+                        <option value="5">⭐⭐⭐⭐⭐ (Excellent)</option>
+                        <option value="4">⭐⭐⭐⭐ (Good)</option>
+                        <option value="3">⭐⭐⭐ (Average)</option>
+                        <option value="2">⭐⭐ (Poor)</option>
+                        <option value="1">⭐ (Terrible)</option>
+                    </select>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label class="text-white-50">Your Comment</label>
+                    <textarea asp-for="Comments" class="form-control bg-white bg-opacity-25 border-dark text-light rounded-4" rows="4"></textarea>
+                    <span asp-validation-for="Comments" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-light w-100 fw-bold text-dark rounded-pill">Submit Review</button>
+            </form>
+        </div>
+    </div>
+</div>

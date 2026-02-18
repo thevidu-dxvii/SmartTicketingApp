@@ -12,6 +12,8 @@ namespace SmartTicketingApp.Models
         [Required]
         public int SeatCount { get; set; }
 
+        public string SeatType {get; set;} = "Standard";
+
         public int UserID { get; set; }
         public AppUser? User { get; set; } 
 

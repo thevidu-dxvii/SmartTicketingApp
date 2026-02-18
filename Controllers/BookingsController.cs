@@ -40,9 +40,9 @@ namespace SmartTicketingApp.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("EventID,SeatCount")] Booking booking)
+        public async Task<IActionResult> Create([Bind("EventID,SeatCount,SeatType")] Booking booking)
         {
-            var userIdString = User.FindFirstValue("UserID"); // I suppose from the cookies, if I'm right
+            var userIdString = User.FindFirstValue("UserID"); // I suppose from the cookies, like we were instructed
             if (string.IsNullOrEmpty(userIdString))
             {
                 return RedirectToAction("Login", "Account");

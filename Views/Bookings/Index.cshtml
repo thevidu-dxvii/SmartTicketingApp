@@ -45,11 +45,11 @@
                                     
                                     <div class="mb-2">
                                         <label class="small text-white-50">Email</label>
-                                        <input type="email" name="GuestEmail" class="form-control form-control-sm bg-white bg-opacity-25 border-dark text-light" value="@User.Identity?.Name" readonly required />
+                                        <input type="email" name="GuestEmail" class="form-control form-control-sm bg-white bg-opacity-25 border-dark text-light rounded-pill" value="@User.Identity?.Name" readonly required />
                                     </div>
                                     <div class="mb-2">
                                         <label class="small text-white-50">Message</label>
-                                        <textarea name="Message" class="form-control form-control-sm bg-white bg-opacity-25 border-dark text-light" rows="2" placeholder="Question about your booking?" required></textarea>
+                                        <textarea name="Message" class="form-control form-control-sm bg-white bg-opacity-25 border-dark text-light rounded-4" rows="2" placeholder="Question about your booking?" required></textarea>
                                     </div>
                                     <button type="submit" class="btn btn-primary rounded-pill btn-sm w-100">Send Inquiry</button>
                                 </form>

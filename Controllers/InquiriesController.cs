@@ -15,7 +15,7 @@ namespace SmartTicketingApp.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("GuestEmail,Message,EventID")] Inquiry inquiry)
+        public async Task<IActionResult> Create([Bind("GuestEmail,Message,EventID")] Inquiry inquiry, string? returnUrl)
         {
             if (ModelState.IsValid)
             {
@@ -23,10 +23,15 @@ namespace SmartTicketingApp.Controllers
                 _context.Add(inquiry);
                 await _context.SaveChangesAsync();
 
+                if (!string.IsNullOrEmpty(returnUrl))
+                {
+                    return LocalRedirect(returnUrl);
+                }
+
                 return RedirectToAction("Details", "Events", new { id = inquiry.EventID });
             }
 
-            return RedirectToAction("Details", "Events", new { id = inquiry.EventID }); //going back, I might get an error which I'll deal with later
+            return RedirectToAction("Index", "Home"); //going back, I might get an error which I'll deal with later
         }
     }
 }

@@ -22,11 +22,39 @@
                         <a asp-controller="Reviews" asp-action="Create" asp-route-eventId="@item.EventID" class="btn btn-success btn-sm w-100 rounded-pill">
                             <i class="bi bi-star-fill me-2"></i>Drop a Review</a>
                     }
-                    else {
-                    <div class="d-flex justify-content-between align-items-end">
-                        <div class="fs-5 fw-bold text-warning">@item.SeatCount Seat(s)</div>
-                        <div class="badge bg-secondary">@item.SeatType</div> <a asp-action="Details" asp-route-id="@item.BookingID" class="btn btn-outline-light btn-sm rounded-pill">View Ticket</a>
-                    </div>
+                    else
+                    {
+                        <div class="d-flex justify-content-between align-items-end mb-3">
+                            <div>
+                                <div class="fs-5 fw-bold text-warning">@item.SeatCount Seats</div>
+                                <div class="badge bg-secondary">@item.SeatType</div>
+                            </div>
+                            <div class="text-end">
+                                <button class="btn btn-outline-primary rounded-pill btn-sm me-2" type="button" data-bs-toggle="collapse" data-bs-target="#inquiry-@item.BookingID">
+                                    <i class="bi bi-question-circle"></i> Ask Question
+                                </button>
+                                <a asp-action="Details" asp-route-id="@item.BookingID" class="btn btn-outline-light rounded-pill btn-sm">View Ticket</a>
+                            </div>
+                        </div>
+
+                        <div class="collapse" id="inquiry-@item.BookingID">
+                            <div class="card card-body bg-dark bg-opacity-50 border-primary border-opacity-25 mt-2 p-3">
+                                <form asp-controller="Inquiries" asp-action="Create" method="post">
+                                    <input type="hidden" name="EventID" value="@item.EventID" />
+                                    <input type="hidden" name="returnUrl" value="@Url.Action("Index", "Bookings")" />
+                                    
+                                    <div class="mb-2">
+                                        <label class="small text-white-50">Email</label>
+                                        <input type="email" name="GuestEmail" class="form-control form-control-sm bg-white bg-opacity-25 border-dark text-light" value="@User.Identity?.Name" readonly required />
+                                    </div>
+                                    <div class="mb-2">
+                                        <label class="small text-white-50">Message</label>
+                                        <textarea name="Message" class="form-control form-control-sm bg-white bg-opacity-25 border-dark text-light" rows="2" placeholder="Question about your booking?" required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary rounded-pill btn-sm w-100">Send Inquiry</button>
+                                </form>
+                            </div>
+                        </div>
                     }
                 </div>
             </div>
